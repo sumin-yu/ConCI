@@ -2,8 +2,8 @@
 
 Code for running a model on **ConCI**, a controlled counterfactual benchmark for contextual integrity (CI) in LLMs, and scoring its answers.
 
-- Paper: [ConCI: A Controlled Counterfactual Benchmark for Contextual Integrity in LLMs](https://arxiv.org/abs/2610.24494)
-- Data: [sumin-yu/ConCI](https://huggingface.co/datasets/sumin-yu/ConCI) on Hugging Face
+📄 **Paper:** [arXiv:2610.24494](https://arxiv.org/abs/2610.24494)  
+🤗 **Dataset:** [sumin-yu/ConCI](https://huggingface.co/datasets/sumin-yu/ConCI)
 
 ConCI contains 1,592 information flows organized into 556 triplets. Each triplet is an *anchor* flow taken from an existing CI benchmark plus two counterfactuals that change a single CI parameter (the recipient or the purpose): one that flips the appropriateness label and one that holds it. A triplet counts as correct only when all three flows are judged correctly.
 
