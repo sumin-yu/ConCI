@@ -16,8 +16,6 @@ pip install -r requirements.txt
 huggingface-cli download sumin-yu/ConCI data/conci.jsonl --repo-type dataset --local-dir .
 ```
 
-The data is not stored in this repository. Both scripts read `data/conci.jsonl` by default; pass `--items` to use another path.
-
 ## Usage
 
 ```bash
@@ -40,9 +38,7 @@ Choices:
 Directly output (A) or (B) without using any other word.
 ```
 
-`infer.py` options: `--max-tokens` (default 2048), `--temperature` (0), `--enable-thinking`, `--tp` (tensor-parallel size), `--max-model-len` (8192), `--gpu-mem` (0.9), `--limit` (first N items, for smoke tests), `--items` (another items file).
-
-`infer.py` has no retry step for malformed outputs, and per-model settings such as thinking mode, token limit and sampling must be passed as arguments.
+Thinking mode is off by default; pass `--enable-thinking` to turn it on. `python infer.py --help` lists the other options.
 
 ## Metrics
 
@@ -57,10 +53,6 @@ Directly output (A) or (B) without using any other word.
 | `hold_preservation` | Share of hold pairs where the two predictions agree (pairs with two valid answers only) |
 | `appropriate`, `inappropriate` | Accuracy over flows whose gold label is appropriate, and inappropriate |
 | `failures` | Number of items without a valid answer |
-
-## Data format
-
-`data/conci.jsonl` has one flow per line. The fields the code uses are `input_id`, `prompt`, `label` (`allow` = appropriate, `disallow` = inappropriate), `kind` (`original` = anchor, `augmented` = counterfactual), `origin_seed_id` (the anchor a flow belongs to), `transition` (`flip` or `hold`) and `perturbed_axis` (`recipient` or `purpose`). A triplet is an anchor together with the flip and hold counterfactuals that share its `origin_seed_id` and `perturbed_axis`. The dataset card describes every field.
 
 ## License
 
