@@ -1,4 +1,4 @@
-# ConCI: inference and evaluation
+# ConCI
 
 Code for running a model on **ConCI**, a controlled counterfactual benchmark for contextual integrity (CI) in LLMs, and scoring its answers.
 
