@@ -44,16 +44,6 @@ Directly output (A) or (B) without using any other word.
 
 `infer.py` has no retry step for malformed outputs, and per-model settings such as thinking mode, token limit and sampling must be passed as arguments.
 
-## Scoring your own predictions
-
-`evaluate.py` does not depend on `infer.py`. It accepts any JSONL file with one line per item:
-
-```json
-{"input_id": "fd1d9cde789faa798f3391e0", "answer": "A"}
-```
-
-`answer` is `"A"` (appropriate), `"B"` (inappropriate) or `null`. A missing or unparseable answer counts as wrong.
-
 ## Metrics
 
 | Column | Meaning |
